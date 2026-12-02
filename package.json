@@ -1,0 +1,9 @@
+{
+  "name": "anion-gap",
+  "version": "1.0.0",
+  "description": "Interactive anion gap simulator (ES/EN): gamblegram, albumin correction, delta ratio, osmolar and urine anion gap.",
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Feras Elhissi"
+}

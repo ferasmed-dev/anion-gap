@@ -1,0 +1,11 @@
+{
+  "topic": "Anion gap and metabolic acidosis",
+  "system": "Renal / acid–base",
+  "specialty": "Nefrología",
+  "eciModule": "Formación clínica humana (Módulo III); also Morfología, estructura y función del cuerpo humano (Módulo I) for acid–base physiology",
+  "typicalSubjects": ["Fisiología", "Fisiopatología", "Patología médica", "Nefrología", "Medicina intensiva / Urgencias", "Toxicología"],
+  "mirRelevant": true,
+  "keywords_es": ["anión gap", "hueco aniónico", "acidosis metabólica", "gamblegram", "delta ratio", "hiato osmolar", "anión gap urinario", "fórmula de Winter", "hipoalbuminemia", "GOLDMARK"],
+  "keywords_en": ["anion gap", "metabolic acidosis", "gamblegram", "delta ratio", "osmolar gap", "urine anion gap", "Winter's formula", "hypoalbuminaemia", "GOLDMARK"],
+  "languages": ["es", "en"]
+}

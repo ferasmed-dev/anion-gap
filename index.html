@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anión gap · Simulario</title>
+<meta name="description" content="Simulador interactivo del anión gap: gamblegram, corrección por albúmina, delta ratio, hiato osmolar y AG urinario.">
+<meta name="theme-color" content="#4B3FE0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234B3FE0'/%3E%3Cpath d='M20 66 50 52 80 66 50 80Z' fill='%23fff' opacity='.4'/%3E%3Cpath d='M20 53 50 39 80 53 50 67Z' fill='%23fff' opacity='.65'/%3E%3Cpath d='M20 40 50 26 80 40 50 54Z' fill='%233DDCB0'/%3E%3Cpath d='M31 40H41L45 33 50 47 55 33 59 40H69' fill='none' stroke='%234B3FE0' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a class="lock" href="./" aria-label="Simulario">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 66 50 52 80 66 50 80Z" fill="#fff" opacity=".4"/><path d="M20 53 50 39 80 53 50 67Z" fill="#fff" opacity=".65"/><path d="M20 40 50 26 80 40 50 54Z" fill="#fff"/><path d="M31 40H41L45 33 50 47 55 33 59 40H69" fill="none" stroke="#4B3FE0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span><span class="wm">Simulario</span><span class="tl" data-i="tagline"></span></span>
+  </a>
+  <div class="langs" role="group" data-i-aria="lang">
+    <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="kicker" data-i="kicker"></p>
+    <h1 data-i="title"></h1>
+    <p class="lead" data-i="lead"></p>
+  </header>
+
+  <div class="layout">
+    <aside class="stack">
+      <section class="card c-cases" aria-labelledby="h-cases">
+        <h2 id="h-cases" data-i="cases"></h2>
+        <div class="chips" id="presets"></div>
+        <p class="pdesc" id="pdesc"></p>
+      </section>
+      <section class="card c-ctl" aria-labelledby="h-ctl">
+        <h2 id="h-ctl" data-i="controls"></h2>
+        <h3 data-i="plasma"></h3>
+        <div id="ctl-plasma"></div>
+        <h3 data-i="gasometry"></h3>
+        <div id="ctl-gas"></div>
+        <div class="opts">
+          <label class="toggle"><input type="checkbox" id="includeK"><span data-i="includeK"></span></label>
+          <div>
+            <label for="range" style="font-size:14px;font-weight:500"><span data-i="range"></span> <span class="tag" data-i="model"></span></label>
+            <select id="range"><option value="modern" data-i="rangeModern"></option><option value="classic" data-i="rangeClassic"></option></select>
+            <p class="note" data-i="rangeNote"></p>
+          </div>
+        </div>
+        <details class="adv" id="adv" open>
+          <summary data-i="advanced"></summary>
+          <div id="ctl-adv"></div>
+        </details>
+        <div class="row-btns">
+          <button type="button" class="btn" id="reset" data-i="reset"></button>
+          <button type="button" class="btn" id="copy" data-i="copy"></button>
+          <button type="button" class="btn pri" id="examBtn" data-i="exam"></button>
+        </div>
+      </section>
+    </aside>
+
+    <div class="stack results">
+      <section class="card exam hide" id="exam" aria-live="polite">
+        <h2 data-i="examQ"></h2>
+        <div class="opts2" id="examOpts"></div>
+        <div class="row-btns" style="margin-top:0">
+          <button type="button" class="btn pri" id="examCheck" data-i="examCheck"></button>
+          <button type="button" class="btn" id="examNext" data-i="examNext"></button>
+          <span class="mono" id="examScore" style="align-self:center;color:var(--mute)"></span>
+        </div>
+        <p class="res" id="examRes"></p>
+      </section>
+
+      <section class="dx" id="dx" aria-live="polite"></section>
+      <section class="stats" id="stats" aria-label="Resultados"></section>
+
+      <div class="two">
+        <section class="card">
+          <h2 data-i="gamble"></h2>
+          <div class="fig" id="gfig"><svg id="gamble" role="img" aria-labelledby="gdesc"></svg><div class="tip" id="tip" hidden></div></div>
+          <p class="sr" id="gdesc"></p>
+          <div class="legend" id="legend"></div>
+          <p class="note" data-i="gambleNote"></p>
+          <button type="button" class="btn" id="tableBtn" style="margin-top:12px" data-i="table" aria-expanded="false" aria-controls="dtable"></button>
+          <table class="dtable hide" id="dtable"></table>
+        </section>
+        <section class="card" id="whatCard">
+          <h2 data-i="what"></h2>
+          <ol class="steps" id="steps"></ol>
+          <h3 data-i="ruler"></h3>
+          <svg class="ruler" id="ruler" aria-hidden="true"></svg>
+        </section>
+      </div>
+
+      <div class="two">
+        <section class="card">
+          <h2 data-i="deltaTitle"></h2>
+          <svg class="gauge" id="gauge" aria-hidden="true"></svg>
+          <p class="note" id="deltaNote"></p>
+          <h3 data-i="causes"></h3>
+          <ul class="causes" id="causes"></ul>
+          <p class="note" id="causesNote"></p>
+        </section>
+        <section class="card">
+          <h2 data-i="refs"></h2>
+          <table class="refs" id="refs"></table>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<footer><span data-i="footer"></span><span>Simulario</span></footer>
+<script type="module" src="src/ui.js"></script>
+</body>
+</html>

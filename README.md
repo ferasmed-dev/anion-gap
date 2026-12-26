@@ -160,3 +160,12 @@ Settings → Pages → Deploy from a branch → `main` / `(root)`. The site goes
 ---
 
 Teaching tool · not for clinical use. MIT licence © 2026 Feras Elhissi.
+
+## References and drawings
+
+Circled numbers in the page open the source of a fact.
+
+- Betts JG et al. *Anatomy and Physiology 2e*, 26.5 Disorders of Acid-Base Balance. OpenStax, 2022 (CC BY 4.0). https://openstax.org/books/anatomy-and-physiology-2e/pages/26-5-disorders-of-acid-base-balance
+- Chawla LS et al. Anion gap, anion gap corrected for albumin, base deficit and unmeasured anions in critically ill patients. *BMC Emerg Med*, 2008. https://pmc.ncbi.nlm.nih.gov/articles/PMC2644323/
+
+Drawings are original vector work; no figure was copied or traced. The model and its values did not change with the redesign.

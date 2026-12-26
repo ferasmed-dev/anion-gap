@@ -115,5 +115,56 @@
 </main>
 <footer><span data-i="footer"></span><span>Simulario</span></footer>
 <script type="module" src="src/ui.js"></script>
+<!-- Simulario citations v1 (shared/citations) -->
+<style>
+.cit,.citrow,.citpop,.citlist{color-scheme:light dark}
+.cit{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;margin:0 1px 0 3px;border-radius:999px;border:1.5px solid light-dark(#4B3FE0,#A9A1FF);color:light-dark(#3127B8,#C9C4FF);background:light-dark(#fff,#1C1F3D);font:600 10.5px/1 "JetBrains Mono",ui-monospace,monospace;vertical-align:super;cursor:pointer}
+.cit::after{content:"";position:absolute;inset:-9px -5px}
+.cit:hover,.cit[aria-expanded=true]{background:#4B3FE0;border-color:#4B3FE0;color:#fff}
+.cit:focus-visible{outline:3px solid light-dark(#4B3FE0,#A9A1FF);outline-offset:2px}
+.citrow{font-size:13px;line-height:1.5;margin:8px 0 0;color:light-dark(#5A5F7A,#A9AECB)}
+.citpop{position:fixed;z-index:9999;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:16px 18px;border-radius:16px;background:light-dark(#fff,#1C1F3D);color:light-dark(#12142B,#F1F2FA);border:1px solid light-dark(#E1E3EE,#3A3E63);box-shadow:0 12px 36px rgba(18,20,43,.24);font:400 14px/1.5 Inter,system-ui,sans-serif;text-align:left}
+.citpop p{margin:0 0 8px}.citpop .k{font-weight:600;font-size:12px;color:light-dark(#5A5F7A,#A9AECB);margin:0 0 2px}
+.citpop a,.citlist a{color:light-dark(#3127B8,#C9C4FF);font-weight:600;overflow-wrap:anywhere}
+.citpop button{all:unset;position:absolute;top:4px;right:4px;width:36px;height:36px;text-align:center;font-size:20px;line-height:36px;cursor:pointer;border-radius:10px}.citpop button:focus-visible{outline:3px solid light-dark(#4B3FE0,#A9A1FF)}
+.citlist{padding:clamp(24px,4vw,48px) max(5vw,16px)}.citlist>div{max-width:1240px;margin:0 auto}
+.citlist h2{font-family:"Space Grotesk",system-ui,sans-serif;font-size:24px;margin:0 0 6px}.citlist ol{margin:12px 0 0;padding:0 0 0 28px;max-width:82ch}.citlist li{margin:0 0 10px;padding-left:4px;font-size:15px;line-height:1.5;scroll-margin-top:80px}
+</style>
+<script>
+function simularioCitations({sources,marks}){
+ const T={es:{h:'Bibliografía',i:'Toca un número del texto o del dibujo para ver de dónde sale.',s:'Fuente',w:'Qué respalda',o:'Abrir la fuente',c:'Cerrar'},en:{h:'References',i:'Tap a number in the text or drawing to see where it comes from.',s:'Source',w:'What it supports',o:'Open the source',c:'Close'}};
+ const lg=()=>(document.documentElement.dataset.l||document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es',by=v=>typeof v==='string'?v:v[lg()];
+ let pop=null,from=null;
+ const close=f=>{if(!pop)return;pop.remove();pop=null;if(from){from.setAttribute('aria-expanded','false');if(f)from.focus();}from=null;};
+ const open=b=>{const same=b===from;close();if(same)return;const m=marks[+b.dataset.m],s=sources[m.n-1],t=T[lg()];from=b;b.setAttribute('aria-expanded','true');
+  pop=document.createElement('div');pop.className='citpop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label',t.s+' '+m.n);
+  pop.innerHTML=`<button type="button" aria-label="${t.c}">×</button><p class="k">${t.s} ${m.n}</p><p style="padding-right:20px">${s.t}</p>${m.note?`<p class="k">${t.w}</p><p>${by(m.note)}</p>`:''}<a href="${s.u}" target="_blank" rel="noopener">${t.o} ↗</a>`;
+  document.body.append(pop);const r=b.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+  pop.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';pop.style.top=(r.bottom+8+h<innerHeight?r.bottom+8:Math.max(12,r.top-h-8))+'px';pop.querySelector('button').onclick=()=>close(true);pop.querySelector('button').focus({preventScroll:true});};
+ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cit');if(b){e.preventDefault();e.stopPropagation();open(b);}else if(pop&&!pop.contains(e.target))close();},true);
+ addEventListener('keydown',e=>{if(e.key==='Escape')close(true);});addEventListener('scroll',()=>close(),{passive:true});
+ const btn=(m,i)=>{const b=document.createElement('button');b.type='button';b.className='cit';b.dataset.m=i;b.textContent=m.n;b.setAttribute('aria-expanded','false');b.setAttribute('aria-label',T[lg()].s+' '+m.n);return b;};
+ const place=()=>{marks.forEach((m,i)=>{const at=by(m.after||''),root=document.querySelector(by(m.in));if(!root)return;const old=document.querySelector(`.cit[data-m="${i}"]`);
+   if(old&&old.isConnected&&old.dataset.l===lg())return;if(old)(old.closest('.citrow')||old).remove();
+   const b=btn(m,i);b.dataset.l=lg();
+   if(m.row){const p=document.createElement('p');p.className='citrow';p.append(by(m.row)+' ',b);root.append(p);return;}
+   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const k=n.data.indexOf(at);if(k<0||n.parentElement.closest('button,svg,script,style,.cit'))continue;n.splitText(k+at.length);n.parentNode.insertBefore(b,n.nextSibling);break;}});};
+ const list=document.createElement('section');list.className='citlist';list.id='bibliografia';
+ const draw=()=>{const t=T[lg()];list.innerHTML=`<div><h2>${t.h}</h2><p style="margin:0">${t.i}</p><ol>${sources.map(s=>`<li>${s.t} <a href="${s.u}" target="_blank" rel="noopener">${t.o} ↗</a></li>`).join('')}</ol></div>`;};
+ const f=document.querySelector('footer');f?f.before(list):document.body.append(list);
+ let q=0;const go=()=>{if(q)return;q=setTimeout(()=>{q=0;place();},120);};
+ draw();place();new MutationObserver(()=>{close();draw();go();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-l']});
+ new MutationObserver(go).observe(document.body,{childList:true,subtree:true}); // these pages redraw whole panels
+}
+</script>
+<!-- /Simulario citations -->
+<script>
+simularioCitations({sources:[
+ {t:"Betts JG et al. <i>Anatomy and Physiology 2e</i>, 26.5 Disorders of Acid-Base Balance. OpenStax, 2022 (CC BY 4.0).",u:"https://openstax.org/books/anatomy-and-physiology-2e/pages/26-5-disorders-of-acid-base-balance"},
+ {t:"Chawla LS et al. Anion gap, anion gap corrected for albumin, base deficit and unmeasured anions in critically ill patients. <i>BMC Emerg Med</i>, 2008.",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC2644323/"}],
+marks:[
+ {n:1,in:":has(> #gfig)",row:{es:"Acidosis metabólica",en:"Metabolic acidosis"},note:{es:"El pH baja de 7,35 porque falta bicarbonato.",en:"pH falls below 7.35 because bicarbonate is too low."}},
+ {n:2,in:":has(> #gfig)",row:{es:"Corregir por la albúmina",en:"Correct for albumin"},note:{es:"En 143 pacientes críticos, el anion gap sin corregir no detectó bien el lactato alto. Corregido por albúmina ayudó a descartarlo. Mejor medir el lactato.",en:"In 143 critically ill patients, the uncorrected gap missed high lactate. Corrected for albumin, it helped rule it out. Measuring lactate is better."}}]});
+</script>
 </body>
 </html>
